@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#191a1c" />
+    <title>Solar 42N · Ambient Machine</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div id="studio">
+      <header>
+        <div class="group">
+          <button id="power" title="Power · Playing a note also starts audio" aria-pressed="false">
+            <svg><path d="M12 2v9M7.4 5.6a9 9 0 1 0 9.2 0" /></svg><span>Power</span>
+          </button>
+          <canvas id="meter" width="214" height="42" aria-label="Stereo output levels"></canvas>
+        </div>
+        <div class="group">
+          <div class="patches">
+            <button id="prev" title="Previous preset">
+              <svg><path d="m14 6-6 6 6 6" /></svg>
+            </button>
+            <button id="patch" title="Load preset">
+              <span id="num">01</span><span id="current">First Light</span><svg><path d="m6 9 6 6 6-6" /></svg>
+            </button>
+            <button id="next" title="Next preset">
+              <svg><path d="m10 6 6 6-6 6" /></svg>
+            </button>
+          </div>
+          <button id="save" title="Save preset">
+            <svg><path d="M5 3h11l5 5v13H3V3zM8 3v6h8V3M7 21v-8h10v8" /></svg>
+          </button>
+        </div>
+        <div class="group">
+          <button id="record" title="Record stereo WAV"><i></i><span>Rec</span></button>
+          <b></b>
+          <button id="keys" title="Show playing keys">
+            <svg>
+              <rect x="1" y="5" width="22" height="14" rx="2" />
+              <path
+                d="M5 9h.1m3.4 0h.1m3.4 0h.1m3.4 0h.1m3.4 0h.1M5 12h.1m3.4 0h.1m3.4 0h.1m3.4 0h.1m3.4 0h.1M8 15h8"
+              />
+            </svg>
+          </button>
+          <button id="zoom" title="Zoom panel">
+            <svg>
+              <circle cx="10" cy="10" r="7.5" />
+              <path d="m16 16 6 6M6.5 10h7" />
+              <path class="plus" d="M10 6.5v7" />
+            </svg>
+          </button>
+          <button id="full" title="Full screen">
+            <svg><path d="M9 3H3v6m12-6h6v6M3 15v6h6m6 0h6v-6" /></svg>
+          </button>
+          <button id="help" title="Playing guide">
+            <svg>
+              <circle cx="12" cy="12" r="9.5" />
+              <path d="M9 9a3 3 0 1 1 5 2.2Q12 12.5 12 14m0 3h.01" />
+            </svg>
+          </button>
+        </div>
+      </header>
+      <main>
+        <div id="case">
+          <svg
+            id="panel"
+            viewBox="0 0 1700 1100"
+            xmlns="http://www.w3.org/2000/svg"
+            aria-label="Solar 42N synthesizer"
+          ></svg>
+        </div>
+      </main>
+    </div>
+    <div id="tip"></div>
+    <div id="toast" role="status"></div>
+    <dialog>
+      <div id="sheet"></div>
+      <button class="close" aria-label="Close">×</button>
+    </dialog>
+    <input type="file" id="source" accept="audio/*" hidden />
+    <script src="sound.js"></script>
+    <script src="panel.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
